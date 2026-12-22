@@ -1,0 +1,8 @@
+__pycache__/
+bin/
+fontes/build.*/
+fontes/*.dll
+fontes/*.exe
+fontes/wine.tar.gz
+*.log
+*.zip

@@ -1,0 +1,18 @@
+--- a/dlls/bcrypt/bcrypt_main.c
++++ b/dlls/bcrypt/bcrypt_main.c
+@@ -879,6 +879,15 @@
+ 
+ static NTSTATUS get_key_property( const struct key *key, const WCHAR *prop, UCHAR *buf, ULONG size, ULONG *ret_size )
+ {
++    if ((key->alg_id == ALG_ID_RSA || key->alg_id == ALG_ID_RSA_SIGN) && !wcscmp( prop, BCRYPT_KEY_LENGTH ))
++    {
++        *ret_size = sizeof(DWORD);
++        if (!buf) return STATUS_SUCCESS;
++        if (size < sizeof(DWORD)) return STATUS_BUFFER_TOO_SMALL;
++        *(DWORD *)buf = key->u.a.bitlen;
++        return STATUS_SUCCESS;
++    }
++
+     if (!wcscmp( prop, BCRYPT_KEY_STRENGTH ))
+     {
+         *ret_size = sizeof(DWORD);
